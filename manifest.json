@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "Dota 2 Video Overlay",
+  "version": "1.0.0",
+  "description": "Real-time tooltips for Dota 2 abilities and items when hovering over them in video streams",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.twitch.tv/*"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service_worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*", "*://*.twitch.tv/*"],
+      "js": [
+        "src/content/video_observer.js",
+        "src/content/frame_capturer.js",
+        "src/content/matcher.js",
+        "src/content/tooltip.js",
+        "src/content/main.js"
+      ],
+      "css": ["src/content/tooltip.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/data/icon_db.json", "src/data/hud_layout.json"],
+      "matches": ["*://*.youtube.com/*", "*://*.twitch.tv/*"]
+    }
+  ],
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  }
+}

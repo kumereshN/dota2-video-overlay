@@ -1,0 +1,178 @@
+/**
+ * Dota 2 Style Tooltip CSS
+ */
+
+.dota2-tooltip {
+    position: fixed;
+    z-index: 2147483647;
+    pointer-events: none;
+    max-width: 320px;
+    min-width: 200px;
+    font-family: 'Radiance', 'Arial', sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%);
+    border: 1px solid #3a3a3a;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.9);
+    padding: 0;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.dota2-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.dota2-tooltip-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+    border-bottom: 1px solid #3a3a3a;
+    border-radius: 4px 4px 0 0;
+}
+
+.dota2-tooltip-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background-color: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.dota2-tooltip-title {
+    flex: 1;
+}
+
+.dota2-tooltip-name {
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    margin-bottom: 2px;
+}
+
+.dota2-tooltip-type {
+    color: #888;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dota2-tooltip-type.item {
+    color: #a08c5b;
+}
+
+.dota2-tooltip-type.ability {
+    color: #6b9ac4;
+}
+
+.dota2-tooltip-body {
+    padding: 10px 12px;
+}
+
+.dota2-tooltip-description {
+    color: #bbb;
+    margin-bottom: 10px;
+}
+
+.dota2-tooltip-stats {
+    display: grid;
+    gap: 4px;
+    margin-bottom: 10px;
+}
+
+.dota2-tooltip-stat {
+    display: flex;
+    justify-content: space-between;
+    color: #8c8c8c;
+    font-size: 12px;
+}
+
+.dota2-tooltip-stat-value {
+    color: #a9cf54;
+    font-weight: bold;
+}
+
+.dota2-tooltip-stat-value.mana {
+    color: #73b8e6;
+}
+
+.dota2-tooltip-stat-value.cooldown {
+    color: #d9d9d9;
+}
+
+.dota2-tooltip-stat-value.damage {
+    color: #e05d44;
+}
+
+.dota2-tooltip-cost {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 8px;
+    border-top: 1px solid #2a2a2a;
+    color: #e8c56c;
+    font-weight: bold;
+}
+
+.dota2-tooltip-cost::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg, #e8c56c 0%, #c9a84c 100%);
+    border-radius: 50%;
+}
+
+.dota2-tooltip-lore {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #2a2a2a;
+    color: #6a8a6a;
+    font-style: italic;
+    font-size: 11px;
+}
+
+.dota2-tooltip-attributes {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #2a2a2a;
+}
+
+.dota2-tooltip-attribute {
+    color: #999;
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.dota2-tooltip-attribute-value {
+    color: #fff;
+}
+
+/* Match quality indicator (debug mode) */
+.dota2-tooltip-debug {
+    padding: 6px 12px;
+    background: #1a1a2a;
+    border-top: 1px solid #3a3a3a;
+    font-size: 10px;
+    color: #666;
+    font-family: monospace;
+}
+
+.dota2-tooltip-debug .score-good {
+    color: #4caf50;
+}
+
+.dota2-tooltip-debug .score-medium {
+    color: #ff9800;
+}
+
+.dota2-tooltip-debug .score-poor {
+    color: #f44336;
+}

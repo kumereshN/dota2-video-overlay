@@ -1,0 +1,17 @@
+{
+  "name": "dota2-video-overlay",
+  "version": "1.0.0",
+  "description": "Chrome extension for Dota 2 video tooltips",
+  "scripts": {
+    "fetch-assets": "node tools/fetch_assets.js",
+    "generate-hashes": "node tools/generate_hashes.js",
+    "generate-icons": "node tools/generate_icons.js",
+    "build-db": "npm run fetch-assets && npm run generate-hashes",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {},
+  "type": "module"
+}

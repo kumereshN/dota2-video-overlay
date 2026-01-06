@@ -1,0 +1,76 @@
+{
+  "version": "1.0.0",
+  "description": "HUD element positions relative to 16:9 aspect ratio video",
+  "baseResolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "regions": {
+    "inventory": {
+      "description": "Main inventory slots (6 items)",
+      "bounds": {
+        "x": 0.595,
+        "y": 0.875,
+        "width": 0.155,
+        "height": 0.09
+      },
+      "slots": 6,
+      "slotSize": {
+        "width": 0.025,
+        "height": 0.06
+      }
+    },
+    "backpack": {
+      "description": "Backpack slots (3 items)",
+      "bounds": {
+        "x": 0.595,
+        "y": 0.965,
+        "width": 0.08,
+        "height": 0.03
+      },
+      "slots": 3
+    },
+    "neutralItem": {
+      "description": "Neutral item slot",
+      "bounds": {
+        "x": 0.755,
+        "y": 0.875,
+        "width": 0.025,
+        "height": 0.06
+      }
+    },
+    "abilities": {
+      "description": "Hero abilities (4-6 slots)",
+      "bounds": {
+        "x": 0.365,
+        "y": 0.875,
+        "width": 0.22,
+        "height": 0.095
+      },
+      "maxSlots": 6,
+      "slotSize": {
+        "width": 0.035,
+        "height": 0.07
+      }
+    },
+    "tpSlot": {
+      "description": "TP scroll slot",
+      "bounds": {
+        "x": 0.755,
+        "y": 0.94,
+        "width": 0.025,
+        "height": 0.05
+      }
+    }
+  },
+  "iconCaptureSize": {
+    "description": "Size to capture around cursor for matching",
+    "width": 64,
+    "height": 64
+  },
+  "notes": [
+    "All coordinates are normalized (0-1) relative to video dimensions",
+    "HUD positions may vary slightly between Dota 2 patches",
+    "Custom HUD skins may affect these positions"
+  ]
+}
